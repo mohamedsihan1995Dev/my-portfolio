@@ -1,0 +1,14 @@
+<header class="site-header">
+  <nav class="wrap nav-shell" aria-label="Main navigation">
+    <a class="brand nav-brand" href="#home" aria-label="M Sihan home" (click)="select('home')"><img src="assets/branding/logo-white.png" alt="M Sihan" width="150" decoding="async"></a>
+    <div class="navlinks nav-items" id="navlinks" [class.open]="open()">
+      @for (link of links; track link.id) {
+        <a [href]="'#'+link.id" [class.current]="active()===link.id" [attr.aria-current]="active()===link.id?'location':null" (click)="select(link.id)">{{link.label}}</a>
+      }
+      <a href="#contact" class="mobile-contact-link" [class.current]="active()==='contact'" (click)="select('contact')">Contact <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="nav-connect" href="#contact" [attr.aria-current]="active()==='contact'?'location':null" (click)="select('contact')"><span>Let's connect</span><span aria-hidden="true">↗</span></a>
+    <button #menuButton type="button" class="menu nav-menu" aria-controls="navlinks" [attr.aria-expanded]="open()" [attr.aria-label]="open()?'Close navigation':'Open navigation'" (click)="open.set(!open())"><span class="menu-lines" [class.is-open]="open()"><i></i><i></i></span><span>{{open()?'Close':'Menu'}}</span></button>
+  </nav>
+  <div class="nav-progress" aria-hidden="true" [style.width.%]="progress()"></div>
+</header>

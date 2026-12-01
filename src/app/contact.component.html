@@ -1,0 +1,28 @@
+<section class="contact contact-redesign" id="contact" aria-labelledby="contact-title">
+  <div class="contact-intro">
+    <div class="eyebrow">07 / Contact</div>
+    <h2 id="contact-title">Let's build<br> something<span>.</span></h2>
+    <p>Have a project, opportunity or question? Connect to discuss software architecture, full-stack development, applied AI, DevOps and digital solutions.</p>
+    <div class="contact-email-card"><div class="contact-email-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div><div class="contact-email-copy"><small>DIRECT EMAIL</small><a [href]="'mailto:'+email">{{email}}</a></div><button type="button" class="copy-email" (click)="copyEmail()" [attr.aria-label]="copied()?'Email copied':'Copy email address'" title="Copy email address">@if(copied()){✓} @else {<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>}</button><span class="sr-only" aria-live="polite">{{copied()?'Email copied':''}}</span></div>
+    <div class="contact-quick-links">
+      <a href="https://www.linkedin.com/in/mohamed-sihan-a6765922a/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/icon-04.png" alt="" loading="lazy"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/mohamedsihan1995Dev" target="_blank" rel="noopener noreferrer"><img src="assets/icons/icon-02.png" alt="" loading="lazy"><span>Personal GitHub</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/azonixnetworks-bit" target="_blank" rel="noopener noreferrer"><img src="assets/icons/icon-02.png" alt="" loading="lazy"><span>Azonix Networks</span><span aria-hidden="true">↗</span></a>
+      <a href="assets/documents/m-sihan-cv.pdf" download="Maharoof_Mohamed_Sihan_CV_AI_DevOps.pdf"><img src="assets/icons/icon-01.png" alt="" loading="lazy"><span>Download CV</span><span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-heading"><span class="form-kicker">START A CONVERSATION</span><h3>Send a message</h3><p>Tell me a little about what you have in mind.</p></div>
+    <div class="form-row">
+      <div class="form-field"><label for="contact-name">Your name <span>*</span></label><input id="contact-name" formControlName="name" autocomplete="name" placeholder="Full name" maxlength="100" required [attr.aria-invalid]="invalid('name')" aria-describedby="name-error"><small id="name-error" class="field-error">{{invalid('name')?'Please enter your name.':''}}</small></div>
+      <div class="form-field"><label for="contact-email">Email address <span>*</span></label><input id="contact-email" formControlName="email" type="email" autocomplete="email" placeholder="you&#64;example.com" maxlength="254" required [attr.aria-invalid]="invalid('email')" aria-describedby="email-error"><small id="email-error" class="field-error">{{invalid('email')?'Enter a valid email address.':''}}</small></div>
+    </div>
+    <div class="form-field"><label for="contact-topic">What are you contacting me about?</label><select id="contact-topic" formControlName="topic">@for(topic of topics;track topic){<option [value]="topic">{{topic}}</option>}</select></div>
+    <div class="form-field"><label for="contact-message">Your message <span>*</span></label><textarea id="contact-message" formControlName="message" rows="5" maxlength="3000" required placeholder="Tell me about your project or opportunity…" [attr.aria-invalid]="invalid('message')" aria-describedby="message-error"></textarea><div class="form-meta"><small id="message-error" class="field-error">{{invalid('message')?'Please enter a message.':''}}</small><small>{{form.controls.message.value.length}} / 3000</small></div></div>
+    <div class="form-trap" aria-hidden="true"><label for="contact-website">Leave this empty</label><input id="contact-website" formControlName="website" tabindex="-1" autocomplete="off"></div>
+    <button class="primary contact-submit" type="submit" [disabled]="busy()"><span>{{busy()?'Sending…':direct()?'Send message':'Open email app'}}</span><span aria-hidden="true">↗</span></button>
+    @if(direct()){<button class="email-fallback" type="button" (click)="compose()" [disabled]="busy()">Prefer email? Open email app</button>}
+    <p class="form-note">{{direct()?'Your message will be sent directly to my inbox.':'This opens a pre-filled draft in your email app. You review and send it there.'}}</p>
+    @if(status()){<p class="form-status" [class.is-error]="error()" role="status">{{status()}}</p>}
+  </form>
+</section>
